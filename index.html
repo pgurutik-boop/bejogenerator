@@ -14,19 +14,14 @@
     body.theme-dark{ background: var(--bg-dark); color: var(--ink-dark); }
     body.theme-light{ background: var(--bg-light); color: var(--ink-light); }
 
-    /* Shared */
     .ring-focus:focus{ outline: none; box-shadow: 0 0 0 3px rgba(139,92,246,.35); }
     .btn{ border:1px solid; border-radius:.75rem; padding:.5rem .75rem; transition:.15s ease; }
     body.theme-dark .btn{ border-color: rgba(255,255,255,.12); }
     body.theme-light .btn{ border-color: rgba(19,22,46,.12); }
     body.theme-dark .btn:hover{ background: rgba(255,255,255,.08); }
     body.theme-light .btn:hover{ background: rgba(19,22,46,.06); }
-    .badge{ border:1px solid; border-radius:.5rem; padding:.125rem .5rem; font-size:.75rem; }
-    body.theme-dark .badge{ border-color: rgba(255,255,255,.15); background: rgba(255,255,255,.06); }
-    body.theme-light .badge{ border-color: rgba(19,22,46,.15); background: rgba(19,22,46,.06); }
     .gradient{ background-image: linear-gradient(135deg,var(--bejo-a),var(--bejo-b) 45%,var(--bejo-c)); }
 
-    /* Panels */
     .card{ border:1px solid; border-radius: 1rem; }
     body.theme-dark .card{ background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.10); }
     body.theme-light .card{ background: #fff; border-color: rgba(19,22,46,.10); }
@@ -34,13 +29,11 @@
     body.theme-dark .output-box{ background:#0A0F24; border-color:rgba(255,255,255,.10); color:var(--ink-dark); }
     body.theme-light .output-box{ background:#F1F3FF; border-color:rgba(19,22,46,.10); color:#1a1f37; }
 
-    /* Sidebar */
     .sidebar{ width: 300px; flex: 0 0 300px; }
     .sidebar-inner{ height: calc(100vh - 80px); display:flex; flex-direction:column; }
     body.theme-dark .sidebar{ background: rgba(12,16,36,.85); border-right: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(10px); }
     body.theme-light .sidebar{ background: rgba(255,255,255,.9); border-right: 1px solid rgba(19,22,46,.08); backdrop-filter: blur(10px); }
 
-    /* Drawer (mobile) */
     @media (max-width: 1024px){
       .sidebar{ position: fixed; inset: 64px auto 0 0; width: 86vw; max-width: 360px; transform: translateX(-100%); transition: transform .25s ease; z-index: 50; border-right:none; border-radius: 0 1rem 1rem 0; }
       .sidebar.open{ transform: translateX(0); }
@@ -48,26 +41,22 @@
       #overlay.show{ display:block; }
     }
 
-    /* History list */
     .item{ border:1px solid; border-radius:.75rem; padding:.6rem .6rem; }
     body.theme-dark .item{ border-color: rgba(255,255,255,.10); }
     body.theme-light .item{ border-color: rgba(19,22,46,.10); }
     .item:hover{ background: rgba(139,92,246,.10); border-color: rgba(139,92,246,.35); }
     .item.active{ background: rgba(139,92,246,.14); border-color: rgba(139,92,246,.45); }
 
-    /* Inputs */
     .input{ width:100%; border-radius:.6rem; border:1px solid; padding:.55rem .75rem; }
     body.theme-dark .input{ background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.12); color:var(--ink-dark); }
     body.theme-light .input{ background:#fff; border-color:rgba(19,22,46,.12); color:var(--ink-light); }
 
     .text-grad{ background: linear-gradient(135deg,#bfe9ff,#cbb8ff 45%,#b8f5d2); -webkit-background-clip:text; background-clip:text; color:transparent; }
 
-    /* Footer center */
     footer .center { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.5rem; }
   </style>
 </head>
 <body class="theme-dark antialiased selection:bg-purple-500/30 selection:text-black">
-  <!-- Header -->
   <header class="sticky top-0 z-40 border-b card rounded-none">
     <div class="max-w-7xl mx-auto px-4 lg:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
@@ -80,10 +69,9 @@
           </svg>
         </div>
         <div class="text-lg sm:text-xl font-extrabold leading-tight"><span class="text-grad">Bejo Generator</span></div>
-        <span class="hidden sm:inline badge">GPT-style</span>
+        <!-- GPT-style tag removed -->
       </div>
       <div class="flex items-center gap-2">
-        <!-- Removed outside theme buttons as requested -->
         <div class="relative">
           <button id="settingsBtn" class="btn ring-focus flex items-center gap-2" aria-haspopup="true" aria-expanded="false">⚙️ <span class="hidden sm:inline">Setting</span></button>
           <div id="settingsMenu" class="hidden absolute right-0 mt-2 card rounded-xl p-3 w-64">
@@ -113,26 +101,22 @@
     </div>
   </header>
 
-  <!-- Layout -->
   <div class="max-w-7xl mx-auto px-4 lg:px-6">
     <div class="flex gap-4 lg:gap-6 py-4">
-      <!-- Sidebar (fixed on desktop, drawer on mobile) -->
       <aside id="sidebar" class="sidebar card lg:sticky lg:top-20 hidden lg:block">
         <div class="sidebar-inner p-4">
           <div class="flex items-center justify-between mb-3">
             <div class="font-semibold">Riwayat Prompt</div>
             <button id="newPrompt" class="btn text-sm">➕ Prompt Baru</button>
           </div>
-          <div id="history" class="flex-1 overflow-auto pr-1 space-y-2">
-            <!-- items injected -->
-          </div>
+          <div id="history" class="flex-1 overflow-auto pr-1 space-y-2"></div>
           <div class="grid grid-cols-2 gap-2 pt-3 text-xs">
             <button id="clearUnpinned" class="btn">🧹 Hapus non-pin</button>
             <button id="exportAll" class="btn">⬇️ Ekspor semua</button>
           </div>
         </div>
       </aside>
-      <!-- Drawer overlay (mobile) and drawer body -->
+
       <div id="overlay"></div>
       <aside id="drawer" class="sidebar card lg:hidden">
         <div class="sidebar-inner p-4">
@@ -148,10 +132,8 @@
         </div>
       </aside>
 
-      <!-- Main Content -->
       <main id="content" class="flex-1 min-w-0">
         <div class="grid lg:grid-cols-2 gap-4 lg:gap-6">
-          <!-- Form -->
           <section class="card p-4 lg:p-6">
             <div class="flex items-center justify-between mb-2">
               <h2 class="font-semibold">Form Input Prompt</h2>
@@ -210,13 +192,12 @@
             </form>
           </section>
 
-          <!-- Result -->
           <section class="card p-4 lg:p-6 flex flex-col">
             <div class="flex items-center justify-between mb-2">
               <h2 class="font-semibold">Hasil Prompt</h2>
               <span class="text-xs opacity-70">Tampil setelah Generate</span>
             </div>
-            <textarea id="output" class="output-box p-4 min-h[320px] min-h-[320px] flex-1 ring-focus" readonly></textarea>
+            <textarea id="output" class="output-box p-4 min-h-[320px] flex-1 ring-focus" readonly></textarea>
             <div class="mt-3 grid grid-cols-3 gap-2 text-xs">
               <button id="rename" class="btn">✏️ Rename</button>
               <button id="pin" class="btn">📌 Pin</button>
@@ -228,7 +209,6 @@
     </div>
   </div>
 
-  <!-- Footer center -->
   <footer class="mt-8">
     <div class="max-w-7xl mx-auto px-4 lg:px-6 py-8">
       <div class="center">
@@ -245,11 +225,9 @@
   </footer>
 
   <script>
-    // Shorthands
     const $ = (s,p=document)=>p.querySelector(s);
     const $$ = (s,p=document)=>Array.from(p.querySelectorAll(s));
 
-    // Theme handling (only inside settings)
     const THEME_KEY='bejo-theme', FONT_KEY='bejo-font';
     const prefersDark = ()=> window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     function applyTheme(mode){
@@ -267,7 +245,6 @@
     const media = window.matchMedia('(prefers-color-scheme: dark)');
     media.addEventListener?.('change',()=>{ if((localStorage.getItem(THEME_KEY)||'auto')==='auto') applyTheme('auto'); });
 
-    // Settings dropdown
     const settingsBtn = $('#settingsBtn'), settingsMenu = $('#settingsMenu');
     function toggleSettings(){ settingsMenu.classList.toggle('hidden'); settingsBtn.setAttribute('aria-expanded', settingsMenu.classList.contains('hidden')?'false':'true'); }
     settingsBtn.addEventListener('click',(e)=>{ e.stopPropagation(); toggleSettings(); });
@@ -275,7 +252,6 @@
     $$('#settingsMenu [data-theme]').forEach(b=> b.addEventListener('click', ()=> applyTheme(b.dataset.theme)));
     $$('#settingsMenu [data-font]').forEach(b=> b.addEventListener('click', ()=> applyFont(b.dataset.font)));
 
-    // Sidebar toggle behavior (mobile drawer)
     const toggleSidebarBtn = $('#toggleSidebar');
     const drawer = $('#drawer'), overlay = $('#overlay');
     function openDrawer(){ drawer.classList.add('open'); overlay.classList.add('show'); }
@@ -284,18 +260,15 @@
     overlay?.addEventListener('click', closeDrawer);
     window.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeDrawer(); });
 
-    // State for history
     let items = []; // {id,title,pinned,data,output,createdAt}
     let activeId = null;
     const historyDesktop = $('#history');
     const historyMobile = $('#historyM');
 
-    // Helpers
     const uid = ()=> Math.random().toString(36).slice(2,9);
     const esc = s => (s||'').replace(/[&<>"']/g,m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     const cap = s => s? s.charAt(0).toUpperCase()+s.slice(1):s;
 
-    // Form bindings
     let jenis = '';
     $$('.type-btn').forEach(btn=>{
       btn.addEventListener('click', ()=>{
@@ -349,7 +322,6 @@ Tambahkan instruksi tambahan berikut: ${tambahan}.”`;
       return 'Prompt Baru';
     }
 
-    // History rendering (desktop + mobile)
     function renderHistory(){
       const sorted = [...items].sort((a,b)=>{
         if(a.pinned && !b.pinned) return -1;
@@ -391,12 +363,10 @@ Tambahkan instruksi tambahan berikut: ${tambahan}.”`;
       mount(historyMobile);
     }
 
-    // History operations
     function setActive(id){
       const it = items.find(x=>x.id===id);
       if(!it) return;
       activeId = id;
-      // Fill form
       jenis = it.data.jenis || 'teks';
       $$('.type-btn').forEach(b=> b.classList.toggle('bg-purple-500/20', b.dataset.value===jenis));
       $('#tujuan').value = it.data.tujuan||'';
@@ -415,7 +385,6 @@ Tambahkan instruksi tambahan berikut: ${tambahan}.”`;
       const item = { id, title:'Prompt Baru', pinned:false, data, output:'', createdAt: Date.now() };
       items.unshift(item);
       activeId = id;
-      // reset UI
       $('#form').reset?.();
       jenis = 'teks';
       $$('.type-btn').forEach(b=> b.classList.toggle('bg-purple-500/20', b.dataset.value==='teks'));
@@ -466,7 +435,7 @@ Tambahkan instruksi tambahan berikut: ${tambahan}.”`;
       document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
     }
 
-    // Top actions (both desktop and mobile buttons)
+    $('#toggleSidebar')?.addEventListener('click', openDrawer);
     $('#newPrompt').addEventListener('click', ()=>{ createNew(); });
     $('#newPromptM').addEventListener('click', ()=>{ createNew(); closeDrawer(); });
     $('#clearUnpinned').addEventListener('click', ()=>{
@@ -499,7 +468,6 @@ Tambahkan instruksi tambahan berikut: ${tambahan}.”`;
     $('#exportAll').addEventListener('click', exportAll);
     $('#exportAllM').addEventListener('click', ()=>{ exportAll(); closeDrawer(); });
 
-    // Generate / Copy / Download / Clear
     $('#generate').addEventListener('click', ()=>{
       if(!activeId) createNew();
       updateActiveFromForm();
@@ -531,8 +499,10 @@ Tambahkan instruksi tambahan berikut: ${tambahan}.”`;
       if(cur){ cur.data={jenis:'teks',tujuan:'',audiens:'',gaya:'',detail:'',durasi:'',format:'',tambahan:''}; cur.output=''; cur.title='Prompt Baru'; renderHistory(); }
     });
 
-    // Initialize with one empty item
+    function openDrawer(){ drawer.classList.add('open'); overlay.classList.add('show'); }
+    function closeDrawer(){ drawer.classList.remove('open'); overlay.classList.remove('show'); }
+
     createNew();
   </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9810f3fa32977979',t:'MTc1ODE5OTY1OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9811a7101147c9da',t:'MTc1ODIwNjk5NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
